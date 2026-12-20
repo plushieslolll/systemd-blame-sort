@@ -19,6 +19,18 @@ class Cases(unittest.TestCase):
         self.check([], '16min 40.001s slow.service\n150us fast.service',
                    '1000001 ms slow.service\n0.15 ms fast.service')
 
+    def test_help(self):
+        for flag in ("-h", "--help"):
+            with self.subTest(flag=flag):
+                result = subprocess.run(
+                    [sys.executable, SCRIPT, flag], input="invalid input",
+                    capture_output=True, text=True, timeout=5,
+                )
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertIn(f"Usage: python3 {SCRIPT.name}", result.stdout)
+                self.assertIn("Example:", result.stdout)
+                self.assertEqual(result.stderr, "")
+
     def test_examples(self):
         self.check(['100'], '1min 2s foo\n25ms bar', '62000 ms foo')
         self.check(['5'], 'bad foo\n4ms bar', '')

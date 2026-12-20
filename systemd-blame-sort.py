@@ -2,6 +2,14 @@
 """Filter slow systemd units by startup time in milliseconds"""
 import sys
 import re
+
+if sys.argv[1:] in (["-h"], ["--help"]):
+    print("Usage: python3 systemd-blame-sort.py [MIN_MS]")
+    print(__doc__)
+    print('Pipe systemd-analyze blame. Unit activations can overlap, so these durations do not add up to boot time. Default cutoff: 0 ms.')
+    print('Example: python3 systemd-blame-sort.py 500 < example.txt')
+    sys.exit(0)
+
 cutoff = float(sys.argv[1]) if len(sys.argv)>1 else 0
 rows = []
 for row in sys.stdin:

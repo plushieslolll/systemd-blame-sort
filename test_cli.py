@@ -15,6 +15,10 @@ class Cases(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual(result.stdout.strip(), expected)
 
+    def test_regression(self):
+        self.check([], '16min 40.001s slow.service\n150us fast.service',
+                   '1000001 ms slow.service\n0.15 ms fast.service')
+
     def test_examples(self):
         self.check(['100'], '1min 2s foo\n25ms bar', '62000 ms foo')
         self.check(['5'], 'bad foo\n4ms bar', '')

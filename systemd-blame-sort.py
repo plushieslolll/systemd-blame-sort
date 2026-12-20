@@ -18,4 +18,5 @@ for row in sys.stdin:
         if total >= cutoff:
             rows.append((total,fields[-1]))
 for ms, name in sorted(rows, reverse=True):
-    print(f'{ms:g} ms {name}')
+    duration = f'{ms:.3f}'.rstrip('0').rstrip('.')
+    print(f'{duration} ms {name}')

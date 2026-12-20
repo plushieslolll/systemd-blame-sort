@@ -22,3 +22,7 @@ Replace example.txt with your own input or pipe text to the script.
 ## Test
 
 Run `python3 test_cli.py` to check the command line examples.
+
+## Input notes
+
+The previous six-significant-digit display rounded 1000001 ms to 1e+06. Durations now display as fixed-point milliseconds with up to three fractional digits.

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Filter slow systemd units by startup time in milliseconds"""
+import math
 import sys
 import re
 
@@ -10,7 +11,14 @@ if sys.argv[1:] in (["-h"], ["--help"]):
     print('Example: python3 systemd-blame-sort.py 500 < example.txt')
     sys.exit(0)
 
-cutoff = float(sys.argv[1]) if len(sys.argv)>1 else 0
+if len(sys.argv) > 2:
+    sys.exit('Expected one cutoff in milliseconds')
+try:
+    cutoff = float(sys.argv[1]) if len(sys.argv) > 1 else 0
+except ValueError:
+    sys.exit('Expected a numeric cutoff in milliseconds')
+if not math.isfinite(cutoff) or cutoff < 0:
+    sys.exit('Cutoff must be finite and nonnegative')
 rows = []
 for row in sys.stdin:
     fields = row.split()

@@ -31,6 +31,25 @@ class Cases(unittest.TestCase):
                 self.assertIn("Example:", result.stdout)
                 self.assertEqual(result.stderr, "")
 
+    def test_input_boundaries(self):
+        result = subprocess.run(
+            [sys.executable, SCRIPT, *['nan']], input='1s a.service',
+            capture_output=True, text=True, timeout=5,
+        )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertNotIn("Traceback", result.stderr)
+        self.assertTrue(result.stderr.strip())
+        self.assertEqual(result.stdout.strip(), '')
+        result = subprocess.run(
+            [sys.executable, SCRIPT, *['-1']], input='1s a.service',
+            capture_output=True, text=True, timeout=5,
+        )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertNotIn("Traceback", result.stderr)
+        self.assertTrue(result.stderr.strip())
+        self.assertEqual(result.stdout.strip(), '')
+        self.check(['0.5'], '500us a.service', '0.5 ms a.service')
+
     def test_examples(self):
         self.check(['100'], '1min 2s foo\n25ms bar', '62000 ms foo')
         self.check(['5'], 'bad foo\n4ms bar', '')

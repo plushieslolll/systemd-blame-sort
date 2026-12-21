@@ -19,6 +19,20 @@ python3 systemd-blame-sort.py 500 < example.txt
 
 Replace example.txt with your own input or pipe text to the script.
 
+## JSON Lines
+
+Write unit startup times as newline-delimited JSON for use in scripts. The default text output stays unchanged.
+
+```sh
+python3 systemd-blame-sort.py --jsonl 500 < example.txt
+```
+
+First output record
+
+```json
+{"unit": "c.mount", "milliseconds": 63000.0}
+```
+
 ## Test
 
 Run `python3 test_cli.py` to check the command line examples.
